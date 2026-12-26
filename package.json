@@ -1,0 +1,51 @@
+{
+  "name": "affiliate-scout",
+  "version": "0.1.0",
+  "description": "Find affiliate products (Shopee, TikTok Shop, AccessTrade, feeds, product pages), spread them evenly across articles, and check backlinks.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "affiliate-scout": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "affiliate",
+    "shopee",
+    "tiktok-shop",
+    "accesstrade",
+    "backlink",
+    "seo",
+    "product-feed"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taodx-dev/affiliate-scout.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit && prettier --check .",
+    "test": "vitest run",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "linkedom": "^0.18.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "prettier": "^3.7.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
