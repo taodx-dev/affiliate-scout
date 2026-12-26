@@ -12,7 +12,7 @@ Run `affiliate-scout --help` for the commands._
 Cần Node.js 20 trở lên.
 
 ```bash
-npm install -g https://github.com/taodx-dev/affiliate-scout/releases/download/v0.1.0/affiliate-scout-0.1.0.tgz
+npm install -g https://github.com/taodx-dev/affiliate-scout/releases/download/v0.1.1/affiliate-scout-0.1.1.tgz
 ```
 
 ## Lấy sản phẩm

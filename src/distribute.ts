@@ -35,17 +35,32 @@ const plain = (value: string) =>
     .replace(/\s+/g, ' ')
     .trim()} `;
 
+/** Pages and products are compared many times, so prepare each one once. */
+function once<K extends object, V>(prepare: (key: K) => V): (key: K) => V {
+  const done = new WeakMap<K, V>();
+  return (key) => {
+    let value = done.get(key);
+    if (value === undefined) done.set(key, (value = prepare(key)));
+    return value;
+  };
+}
+
+const wordsOf = (keywords: string[] = []) =>
+  keywords.map(plain).filter((word) => word.trim().length > 1);
+const prepared = once(
+  ({ keywords, text }: { keywords?: string[]; text?: string }) => ({
+    words: wordsOf(keywords),
+    text: plain(text ?? (keywords ?? []).join(' | ')),
+  }),
+);
+
 /** From 0 to 1: two shared keywords already make a full match. */
 export function relevance(page: Page, product: Candidate): number {
-  const pageText = plain(page.keywords.join(' | '));
-  const productText = plain(product.text);
-  const isIn = (word: string, text: string) => {
-    const key = plain(word);
-    return key.trim().length > 1 && text.includes(key);
-  };
+  const a = prepared(page);
+  const b = prepared(product);
   const shared = new Set([
-    ...page.keywords.filter((k) => isIn(k, productText)).map(plain),
-    ...(product.keywords ?? []).filter((k) => isIn(k, pageText)).map(plain),
+    ...a.words.filter((word) => b.text.includes(word)),
+    ...b.words.filter((word) => a.text.includes(word)),
   ]);
   return Math.min(1, shared.size / 2);
 }

@@ -1,6 +1,6 @@
 {
   "name": "affiliate-scout",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find affiliate products (Shopee, TikTok Shop, AccessTrade, feeds, product pages), spread them evenly across articles, and check backlinks.",
   "type": "module",
   "license": "MIT",
